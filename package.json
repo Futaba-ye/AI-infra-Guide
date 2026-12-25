@@ -1,0 +1,20 @@
+{
+  "name": "ai-infra-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "面向初学者的交互式 AI Infra 核心原理电子教材：从硅片寄存器、CUDA 异构并行、编译量化到 LLM Serving 与千卡分布式系统",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "mermaid": "^11.4.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.3"
+  }
+}

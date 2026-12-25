@@ -1,0 +1,194 @@
+:root {
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #0d9488;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(13, 148, 136, 0.14);
+
+  --ai-surface: #f8fafc;
+  --ai-surface-elevated: #ffffff;
+  --ai-border: #e2e8f0;
+  --ai-border-strong: #cbd5e1;
+  --ai-text-primary: #0f172a;
+  --ai-text-secondary: #475569;
+  --ai-accent: #0f766e;
+  --ai-accent-bg: #f0fdfa;
+  --ai-amber: #d97706;
+  --ai-amber-bg: #fffbeb;
+  --ai-blue: #2563eb;
+  --ai-blue-bg: #eff6ff;
+  --ai-rose: #e11d48;
+  --ai-rose-bg: #fff1f2;
+  --ai-purple: #7c3aed;
+  --ai-purple-bg: #f5f3ff;
+}
+
+.dark {
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #0d9488;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.16);
+
+  --ai-surface: #0f172a;
+  --ai-surface-elevated: #1e293b;
+  --ai-border: #334155;
+  --ai-border-strong: #475569;
+  --ai-text-primary: #f1f5f9;
+  --ai-text-secondary: #94a3b8;
+  --ai-accent: #2dd4bf;
+  --ai-accent-bg: rgba(45, 212, 191, 0.1);
+  --ai-amber: #fbbf24;
+  --ai-amber-bg: rgba(251, 191, 36, 0.12);
+  --ai-blue: #60a5fa;
+  --ai-blue-bg: rgba(96, 165, 250, 0.12);
+  --ai-rose: #fb7185;
+  --ai-rose-bg: rgba(251, 113, 133, 0.12);
+  --ai-purple: #a78bfa;
+  --ai-purple-bg: rgba(167, 139, 250, 0.12);
+}
+
+.vp-doc p {
+  line-height: 1.82;
+}
+
+.vp-doc li {
+  line-height: 1.78;
+}
+
+/* Mainline Question Box at start of each chapter */
+.mainline-quest {
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  border-left: 5px solid var(--vp-c-brand-1);
+  background: linear-gradient(135deg, var(--ai-accent-bg), var(--ai-surface));
+  border-top: 1px solid var(--ai-border);
+  border-right: 1px solid var(--ai-border);
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.mainline-quest .quest-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+.dark .mainline-quest .quest-badge {
+  color: #042f2e;
+}
+
+/* Interactive Modeling Card Shell */
+.sim-card {
+  margin: 1.75rem 0;
+  border: 1px solid var(--ai-border);
+  border-radius: 14px;
+  background: var(--ai-surface-elevated);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sim-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--ai-surface);
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.sim-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sim-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  white-space: nowrap;
+}
+
+.sim-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ai-text-primary);
+  margin: 0;
+}
+
+.sim-body {
+  padding: 1.25rem;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sim-btn {
+  padding: 0.38rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--ai-border-strong);
+  background: var(--ai-surface);
+  color: var(--ai-text-primary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sim-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.sim-btn.active,
+.sim-btn.primary {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.dark .sim-btn.active,
+.dark .sim-btn.primary {
+  color: #042f2e;
+}
+
+.mermaid-rendered {
+  margin: 1.25rem 0;
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.mermaid-rendered svg {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mermaid-rendered foreignObject {
+  overflow: visible;
+}
+
+.vp-doc {
+  overflow-x: hidden;
+}
