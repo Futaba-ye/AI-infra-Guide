@@ -72,7 +72,7 @@ const quizItems = [
 ]
 </script>
 
-# 第 6 章（L6 剖析与评测）：不做盲人摸象的调优——火焰图排障、系统底盘与双层回归闭环
+# 第 6 章 性能剖析与评测
 
 <div class="mainline-quest">
   <span class="quest-badge">第 6 章主线追问</span>

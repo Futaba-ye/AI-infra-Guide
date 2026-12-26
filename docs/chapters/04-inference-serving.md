@@ -72,7 +72,7 @@ const quizItems = [
 ]
 </script>
 
-# 第 4 章（L4 推理与服务化）：从单车硬实时到万人高并发——C++ 确定性引擎与 LLM Serving 底座
+# 第 4 章 推理引擎与服务化
 
 <div class="mainline-quest">
   <span class="quest-badge">第 4 章主线追问</span>

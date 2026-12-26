@@ -1,95 +1,238 @@
-:root {
-  --vp-c-brand-1: #0f766e;
-  --vp-c-brand-2: #0d9488;
-  --vp-c-brand-3: #14b8a6;
-  --vp-c-brand-soft: rgba(13, 148, 136, 0.14);
+/* ==========================================================================
+   Warm Beige Paper Textbook Theme (仿纸质书温润米色阅读主题)
+   ========================================================================== */
 
-  --ai-surface: #f8fafc;
-  --ai-surface-elevated: #ffffff;
-  --ai-border: #e2e8f0;
-  --ai-border-strong: #cbd5e1;
-  --ai-text-primary: #0f172a;
-  --ai-text-secondary: #475569;
-  --ai-accent: #0f766e;
-  --ai-accent-bg: #f0fdfa;
-  --ai-amber: #d97706;
-  --ai-amber-bg: #fffbeb;
-  --ai-blue: #2563eb;
-  --ai-blue-bg: #eff6ff;
-  --ai-rose: #e11d48;
-  --ai-rose-bg: #fff1f2;
-  --ai-purple: #7c3aed;
-  --ai-purple-bg: #f5f3ff;
+:root {
+  /* Core VitePress Page & Chrome Backgrounds */
+  --vp-c-bg: #f5efe2;
+  --vp-c-bg-alt: #ebe3d2;
+  --vp-c-bg-elv: #faf6ed;
+  --vp-c-bg-soft: #efe8d8;
+
+  --vp-nav-bg-color: #efe8d8;
+  --vp-local-nav-bg-color: #efe8d8;
+  --vp-sidebar-bg-color: #ebe3d2;
+  --vp-input-bg-color: #faf6ed;
+  --vp-code-block-bg: #ebe3d2;
+  --vp-code-bg: rgba(112, 92, 66, 0.11);
+
+  /* Paper Borders & Dividers */
+  --vp-c-border: #d4cab6;
+  --vp-c-divider: #dcd3c0;
+  --vp-c-gutter: #dcd3c0;
+
+  /* Ink Typography Colors */
+  --vp-c-text-1: #2a241e;
+  --vp-c-text-2: #594f43;
+  --vp-c-text-3: #827666;
+
+  /* Low-saturation Scholarly Ink Accents (墨青 + 赭棕) */
+  --vp-c-brand-1: #2d5a4c;
+  --vp-c-brand-2: #3a6d5d;
+  --vp-c-brand-3: #22473b;
+  --vp-c-brand-soft: rgba(45, 90, 76, 0.12);
+
+  --vp-code-color: #6e3b23;
+
+  /* Home Hero Button Overrides (Restrained Classic Book Style) */
+  --vp-button-brand-bg: #2d5a4c;
+  --vp-button-brand-border: #2d5a4c;
+  --vp-button-brand-text: #faf6ed;
+  --vp-button-brand-hover-bg: #22473b;
+  --vp-button-brand-hover-border: #22473b;
+  --vp-button-brand-hover-text: #ffffff;
+
+  --vp-button-alt-bg: #ebe3d2;
+  --vp-button-alt-border: #cfc4ae;
+  --vp-button-alt-text: #2a241e;
+  --vp-button-alt-hover-bg: #e2d8c3;
+  --vp-button-alt-hover-border: #bfb299;
+  --vp-button-alt-hover-text: #2a241e;
+
+  --vp-home-hero-name-color: #2a241e;
+
+  /* Textbook Custom Semantic Tokens */
+  --ai-surface: #efe8d8;
+  --ai-surface-elevated: #faf6ed;
+  --ai-surface-muted: #e6decb;
+  --ai-border: #d6ccb8;
+  --ai-border-strong: #bfb39c;
+  --ai-text-primary: #2a241e;
+  --ai-text-secondary: #5c5245;
+  --ai-accent: #2d5a4c;
+  --ai-accent-bg: #e8efe9;
+  --ai-amber: #9a5b13;
+  --ai-amber-bg: #f5ead6;
+  --ai-blue: #2c5270;
+  --ai-blue-bg: #e6edf2;
+  --ai-rose: #9e3333;
+  --ai-rose-bg: #f5e6e4;
+  --ai-purple: #5c4373;
+  --ai-purple-bg: #ece7f1;
 }
 
 .dark {
-  --vp-c-brand-1: #2dd4bf;
-  --vp-c-brand-2: #14b8a6;
-  --vp-c-brand-3: #0d9488;
-  --vp-c-brand-soft: rgba(45, 212, 191, 0.16);
+  /* Warm Sepia Night Mode (柔和暖褐夜间护眼模式，不刺眼) */
+  --vp-c-bg: #1c1916;
+  --vp-c-bg-alt: #161310;
+  --vp-c-bg-elv: #25211d;
+  --vp-c-bg-soft: #221e1a;
 
-  --ai-surface: #0f172a;
-  --ai-surface-elevated: #1e293b;
-  --ai-border: #334155;
-  --ai-border-strong: #475569;
-  --ai-text-primary: #f1f5f9;
-  --ai-text-secondary: #94a3b8;
-  --ai-accent: #2dd4bf;
-  --ai-accent-bg: rgba(45, 212, 191, 0.1);
-  --ai-amber: #fbbf24;
-  --ai-amber-bg: rgba(251, 191, 36, 0.12);
-  --ai-blue: #60a5fa;
-  --ai-blue-bg: rgba(96, 165, 250, 0.12);
-  --ai-rose: #fb7185;
-  --ai-rose-bg: rgba(251, 113, 133, 0.12);
-  --ai-purple: #a78bfa;
-  --ai-purple-bg: rgba(167, 139, 250, 0.12);
+  --vp-nav-bg-color: #191613;
+  --vp-local-nav-bg-color: #191613;
+  --vp-sidebar-bg-color: #161310;
+  --vp-input-bg-color: #25211d;
+  --vp-code-block-bg: #15120f;
+  --vp-code-bg: rgba(214, 198, 174, 0.12);
+
+  --vp-c-border: #3b342c;
+  --vp-c-divider: #302a23;
+  --vp-c-gutter: #302a23;
+
+  --vp-c-text-1: #e8dfd1;
+  --vp-c-text-2: #b5aa99;
+  --vp-c-text-3: #877d6e;
+
+  --vp-c-brand-1: #76a897;
+  --vp-c-brand-2: #8abaa9;
+  --vp-c-brand-3: #5d8f7e;
+  --vp-c-brand-soft: rgba(118, 168, 151, 0.15);
+
+  --vp-code-color: #d9a577;
+
+  --ai-surface: #221e1a;
+  --ai-surface-elevated: #28231e;
+  --ai-surface-muted: #181512;
+  --ai-border: #3a332b;
+  --ai-border-strong: #4f463c;
+  --ai-text-primary: #e8dfd1;
+  --ai-text-secondary: #b5aa99;
+  --ai-accent: #76a897;
+  --ai-accent-bg: rgba(118, 168, 151, 0.12);
+  --ai-amber: #d49b4b;
+  --ai-amber-bg: rgba(212, 155, 75, 0.14);
+  --ai-blue: #7ca6c4;
+  --ai-blue-bg: rgba(124, 166, 196, 0.14);
+  --ai-rose: #cf7272;
+  --ai-rose-bg: rgba(207, 114, 114, 0.14);
+  --ai-purple: #a68ec2;
+  --ai-purple-bg: rgba(166, 142, 194, 0.14);
+}
+
+/* Global Paper Texture & Editorial Typography */
+body {
+  background-color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif;
+}
+
+.VPNavBar,
+.VPNavBar.has-sidebar .content-body,
+.VPLocalNav {
+  background-color: var(--vp-nav-bg-color) !important;
+  backdrop-filter: none !important;
+}
+
+.VPSidebar {
+  background-color: var(--vp-sidebar-bg-color) !important;
+}
+
+.VPFeature {
+  background-color: var(--vp-c-bg-elv) !important;
+  border: 1px solid var(--vp-c-border) !important;
+  border-radius: 8px !important;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.VPHero .name,
+.VPHero .text {
+  font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc h1 {
+  border-bottom: 1.5px solid var(--vp-c-border);
+  padding-bottom: 0.55rem;
 }
 
 .vp-doc p {
-  line-height: 1.82;
+  line-height: 1.88;
 }
 
 .vp-doc li {
-  line-height: 1.78;
+  line-height: 1.82;
 }
 
-/* Mainline Question Box at start of each chapter */
+/* Tables on Warm Paper */
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-soft);
+}
+.vp-doc th {
+  background-color: var(--vp-c-bg-alt);
+  color: var(--vp-c-text-1);
+}
+.vp-doc th,
+.vp-doc td {
+  border-color: var(--vp-c-border);
+}
+
+/* Code Blocks on Warm Paper */
+.vp-doc div[class*='language-'] {
+  background-color: var(--vp-code-block-bg);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
+}
+
+/* Light-mode readable code highlighting inside warm beige blocks */
+html:not(.dark) .vp-doc div[class*='language-'] code {
+  color: #2c251e;
+}
+
+.vp-doc blockquote {
+  background-color: var(--vp-c-bg-soft);
+  border-left: 3px solid #8b5e3c;
+  padding: 0.65rem 1rem;
+  border-radius: 0 4px 4px 0;
+  color: var(--vp-c-text-1);
+}
+
+/* Chapter Opening Problem Box — Bookish Editorial Frame (No Neon Gradients or Pills) */
 .mainline-quest {
-  margin: 1.5rem 0 2rem;
-  padding: 1.25rem 1.5rem;
-  border-radius: 12px;
-  border-left: 5px solid var(--vp-c-brand-1);
-  background: linear-gradient(135deg, var(--ai-accent-bg), var(--ai-surface));
-  border-top: 1px solid var(--ai-border);
-  border-right: 1px solid var(--ai-border);
-  border-bottom: 1px solid var(--ai-border);
+  margin: 1.4rem 0 1.9rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 6px;
+  border: 1px solid var(--ai-border-strong);
+  border-left: 4px solid #7d4e2d;
+  background-color: var(--ai-surface-elevated);
 }
 
 .mainline-quest .quest-badge {
   display: inline-block;
-  font-size: 0.76rem;
+  font-family: "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: var(--vp-c-brand-1);
-  color: #ffffff;
-  margin-bottom: 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+  background-color: var(--ai-surface-muted);
+  border: 1px solid var(--ai-border-strong);
+  color: #6e3b23;
+  margin-bottom: 0.55rem;
 }
 
 .dark .mainline-quest .quest-badge {
-  color: #042f2e;
+  color: #d9a577;
 }
 
-/* Interactive Modeling Card Shell */
+/* Interactive Modeling Card Shell — Warm Paper Diagram Plate */
 .sim-card {
   margin: 1.75rem 0;
-  border: 1px solid var(--ai-border);
-  border-radius: 14px;
+  border: 1px solid var(--ai-border-strong);
+  border-radius: 8px;
   background: var(--ai-surface-elevated);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 2px 8px rgba(42, 36, 30, 0.05);
   overflow: hidden;
   max-width: 100%;
   min-width: 0;
@@ -102,7 +245,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.9rem 1.25rem;
+  padding: 0.8rem 1.15rem;
   background: var(--ai-surface);
   border-bottom: 1px solid var(--ai-border);
 }
@@ -114,63 +257,64 @@
 }
 
 .sim-tag {
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  padding: 0.18rem 0.55rem;
-  border-radius: 6px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  padding: 0.14rem 0.48rem;
+  border-radius: 3px;
+  background: var(--ai-surface-muted);
+  border: 1px solid var(--ai-border-strong);
+  color: var(--ai-text-secondary);
   white-space: nowrap;
 }
 
 .sim-title {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ai-text-primary);
   margin: 0;
 }
 
 .sim-body {
-  padding: 1.25rem;
+  padding: 1.2rem;
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
 }
 
 .sim-btn {
-  padding: 0.38rem 0.8rem;
-  font-size: 0.82rem;
+  padding: 0.36rem 0.78rem;
+  font-size: 0.81rem;
   font-weight: 600;
-  border-radius: 8px;
+  border-radius: 5px;
   border: 1px solid var(--ai-border-strong);
   background: var(--ai-surface);
   color: var(--ai-text-primary);
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .sim-btn:hover {
   border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
+  background: var(--ai-surface-muted);
 }
 
 .sim-btn.active,
 .sim-btn.primary {
   background: var(--vp-c-brand-1);
   border-color: var(--vp-c-brand-1);
-  color: #ffffff;
+  color: #faf6ed;
 }
 
 .dark .sim-btn.active,
 .dark .sim-btn.primary {
-  color: #042f2e;
+  color: #161310;
 }
 
 .mermaid-rendered {
   margin: 1.25rem 0;
   padding: 1.1rem;
-  border-radius: 12px;
-  background: var(--ai-surface);
+  border-radius: 6px;
+  background: var(--ai-surface-elevated);
   border: 1px solid var(--ai-border);
   display: flex;
   justify-content: center;

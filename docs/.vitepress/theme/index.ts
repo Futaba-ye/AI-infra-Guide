@@ -41,7 +41,26 @@ export default {
       const mermaid = mermaidMod.default
       mermaid.initialize({
         startOnLoad: false,
-        theme: isDark.value ? 'dark' : 'default',
+        theme: 'base',
+        themeVariables: isDark.value
+          ? {
+              background: '#28231e',
+              primaryColor: '#2d2721',
+              primaryTextColor: '#e8dfd1',
+              primaryBorderColor: '#6e6151',
+              lineColor: '#9c8e7b',
+              secondaryColor: '#221e1a',
+              tertiaryColor: '#1e1a17'
+            }
+          : {
+              background: '#faf6ed',
+              primaryColor: '#efe8d8',
+              primaryTextColor: '#2a241e',
+              primaryBorderColor: '#9e907a',
+              lineColor: '#6b5e4c',
+              secondaryColor: '#e6decb',
+              tertiaryColor: '#f5efe2'
+            },
         securityLevel: 'loose',
         flowchart: {
           htmlLabels: true,

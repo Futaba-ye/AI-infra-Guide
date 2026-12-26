@@ -1,4 +1,4 @@
-# 序章：从一行 `model(x)` 到工业级算力底座——主线目标与学习心法
+# 序章 学习主线与导论
 
 <div class="mainline-quest">
   <span class="quest-badge">开篇主线发问</span>

@@ -73,7 +73,7 @@ const quizItems = [
 ]
 </script>
 
-# 第 5 章（L5 分布式与通信）：突破单卡物理极限——集群互联拓扑、集合通信与多维并行
+# 第 5 章 分布式通信与并行
 
 <div class="mainline-quest">
   <span class="quest-badge">第 5 章主线追问</span>

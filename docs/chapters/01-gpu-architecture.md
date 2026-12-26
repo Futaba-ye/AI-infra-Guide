@@ -73,7 +73,7 @@ const quizItems = [
 ]
 </script>
 
-# 第 1 章（L1 硬件底座）：硅片上的物理真相——GPU 微架构、内存墙与 Roofline 建模
+# 第 1 章 GPU 架构与 Roofline
 
 <div class="mainline-quest">
   <span class="quest-badge">第 1 章主线追问</span>
@@ -156,7 +156,7 @@ const quizItems = [
 - 而在 GPU 的单个 Sub-core 上，64 KB 寄存器堆在任务进场时就**按人头静态瓜分**给了同时驻留的多个 Warp（例如 Warp 0 用 `R0~R31` 槽，Warp 1 用 `R32~R63` 槽……互不侵犯）。
 - 当 **Warp 0** 发出一条 `读显存` 指令后进入 400 周期等待时，**Warp Scheduler 在下一个时钟周期（0 切换代价！）立刻把发令枪转向已经拿到数据的 Warp 1**；Warp 1 又去读显存时，再切给 Warp 2……只要驻留的活跃 Warp 足够多（工程上称为 **高占用率 Occupancy**），计算单元就能一直满负荷运转，把漫长的显存等待完美藏在后台！
 
-现在，请在下方 **交互式硬件建模台 1-A** 中点击各个硅片模块查看规格，并亲自拖动滑块，把驻留 Warp 数从 `1` 拉到 `8`，直观感受“延迟隐藏”是如何在硅片上发生的：
+现在，请在下方 **三维硬件沙盘 1-A** 中拖拽 360° 旋转查看整张显卡立体结构，滑动“拆解度”揭开铝制散热鳍片观察底下的镜面 GPU 裸晶与 6 颗多层 HBM3 显存颗粒，逐级下钻进 **GPU Die 硅片立体阵列** 与 **单个 SM 立体车间**，并拖动底部滑块感受多 Warp 延迟隐藏过程：
 
 <GpuDieExplorer />
 
@@ -166,31 +166,34 @@ const quizItems = [
 
 看懂了芯片结构，我们现在可以用一个极其优美的定量数学模型，直接侦破本章开头的 **“0.23 ms vs 14.1 ms” 主线悬案**——这就是 AI Infra 性能分析的第一性原理工具：**Roofline 模型**。
 
-### 第一步：定义算子的“计算强度（Arithmetic Intensity）”
-任何一个神经网络算子（比如一次矩阵乘、一次卷积、或者一次 ReLU 激活），都干了两件事：**从显存搬运了 $B$ 字节（Bytes）的数据（含读入和写回）**，并在核心里**执行了 $F$ 次浮点运算（FLOPs）**。两者的比值叫做**计算强度 $I$**：
+### 第一步：定义任务自身的“计算强度” $I_{\text{task}}$
+任何一个神经网络算子（比如一次矩阵乘、一次卷积、或者一次 ReLU 激活），都干了两件事：**从显存搬运了 $B$ 字节（Bytes）的数据（含读入和写回）**，并在核心里 **执行了 $F$ 次浮点运算（FLOPs）**。两者的比值叫做 **任务自身的计算强度** $I_{\text{task}}$：
 
-$$I = \frac{F\text{ (浮点运算总次数 FLOPs)}}{B\text{ (显存读写总字节数 Bytes)}} \quad [\text{单位：FLOPs / Byte}]$$
+$$I_{\text{task}} = \frac{F\text{ (该任务浮点运算总次数 FLOPs)}}{B\text{ (该任务显存读写总字节数 Bytes)}} \quad [\text{单位：FLOPs / Byte}]$$
 
-它衡量的是 **“每辛苦从显存冷库搬来 1 字节食材，能在车间里做出多少道加工工序（性价比）”**。
+它衡量的是 **“每从显存搬来 1 字节数据，算法能在核心里做多少次运算”**。请注意：$I_{\text{task}}$ **只由当前算子算法和你的访存实现（如数据类型占几字节、是否做了片上缓存分块复用）决定，与计算核心本身跑多快（峰值算力）毫无关系！**
 
-### 第二步：计算硬件的“两条物理上限”与“屋顶拐点”
-假设一张 GPU 的**峰值计算吞吐**为 $\pi_{\text{peak}}$（单位：`FLOPs/s`），**显存峰值带宽**为 $\beta_{\text{mem}}$（单位：`Bytes/s`）。当算子在 GPU 上全力运行时（假设搬运与计算理想重叠），它的耗时由“计算时间”和“搬运时间”中**更慢的那个短板**决定。因此，该算子能达到的**真实最高有效算力 $P$** 受两条物理天花板共同压制：
+### 第二步：计算硬件的“屋顶拐点” $I_{\text{ridge}}$
+假设一张 GPU 的 **峰值计算吞吐** 为 $\pi_{\text{peak}}$（单位：`FLOPs/s`），**显存峰值带宽** 为 $\beta_{\text{mem}}$（单位：`Bytes/s`）。当算子在 GPU 上全力运行时，该算子能达到的 **真实最高有效算力 $P$** 受两条硬件天花板共同制约：
 
-$$P = \min\Big(\underbrace{\beta_{\text{mem}} \times I}_{\text{斜坡：被显存带宽卡脖子}}, \quad \underbrace{\pi_{\text{peak}}}_{\text{平屋顶：被计算核心卡脖子}}\Big)$$
+$$P = \min\Big(\underbrace{\beta_{\text{mem}} \times I_{\text{task}}}_{\text{斜坡：被显存带宽卡脖子}}, \quad \underbrace{\pi_{\text{peak}}}_{\text{平屋顶：被计算核心卡脖子}}\Big)$$
 
-令两项相等，就得到了这张显卡最关键的硬件基因参数——**拐点计算强度（Ridge Point）$I_{\text{ridge}}$**：
+令斜坡与平屋顶相交，就得到了完全由 **硬件算力与带宽之比** 决定的 **硬件屋顶拐点（Ridge Point）** $I_{\text{ridge}}$：
 
 $$I_{\text{ridge}} = \frac{\pi_{\text{peak}}}{\beta_{\text{mem}}}$$
 
-让我们拿主线测试卡 **Tesla T4** 亲手算一笔账：
-- 若只用普通 `FP32 CUDA Core`（$\pi_{\text{peak}} = 8.1\text{ TFLOPS}$，$\beta_{\text{mem}} = 320\text{ GB/s}$）：$I_{\text{ridge}} = 8100 / 320 \approx \mathbf{25.3\text{ FLOPs/Byte}}$。
-- 若启用强悍的 `FP16 Tensor Core`（$\pi_{\text{peak}} = 65.0\text{ TFLOPS}$，$\beta_{\text{mem}} = 320\text{ GB/s}$）：$I_{\text{ridge}} = 65000 / 320 \approx \mathbf{203.1\text{ FLOPs/Byte}}$！
+### 第三步：初学最易混淆的关键辨析——调高峰值算力时，两个 $I$ 谁变谁不变？
+很多初学者会问：*“如果我的任务现在正好处在平屋顶上，我升级了计算单元让峰值算力 $\pi_{\text{peak}}$ 变得更高（显存带宽 $\beta_{\text{mem}}$ 不变），我的 $I$ 会受影响吗？”*
 
-这意味着什么？在开启 Tensor Core 的 T4（以及 A100/H100，拐点同样在 `150~295` 附近）上：
-1. **访存受限区（Memory-Bound，$I < I_{\text{ridge}}$，位于左下方斜坡）**：
-   像 `ReLU`、`Add`、`LayerNorm`、`Softmax`、`HWC 转 NCHW`，以及**大模型逐词生成的 Decode 阶段（Batch=1）**，每搬运 1 字节数据只做 `0.2 ~ 2` 次运算！它们深深陷在左下方斜坡底部——**此时哪怕你换一张算力高 10 倍的芯片，只要显存带宽没变、读写字节没减，速度一毫秒都不会快！**
-2. **算力受限区（Compute-Bound，$I \ge I_{\text{ridge}}$，位于右上方平屋顶）**：
-   像大尺寸矩阵乘法（`GEMM`）、大通道卷积、大模型输入长提示词的 **Prefill 阶段**，一块数据搬进片上 SRAM 后被成百上千次交叉乘加复用，$I$ 轻松达到 `250+`，稳稳顶在 Tensor Core 屋顶上。此时开启 `FP16 / INT8 Tensor Core` 就能立刻收获成倍加速！
+把 $I_{\text{task}}$（横轴上的任务点）和 $I_{\text{ridge}}$（屋顶折角）分开看，答案瞬间水落石出：
+1. **纯提升核心算力（不改数据位宽）**：任务读写字节与运算次数都没变，所以 **任务的横坐标 $I_{\text{task}}$ 纹丝不动**；但平屋顶向上抬高，导致 **硬件拐点 $I_{\text{ridge}}$ 大幅向右移动**！
+   - 若你的任务原本 **刚好踩在旧拐点上**（$I_{\text{task}} = I_{\text{ridge, old}}$），屋顶一抬高，新拐点移到了你的右侧（$I_{\text{task}} < I_{\text{ridge, new}}$）——**你的任务会原地从“平屋顶”跌入“显存带宽斜坡区”（从算力受限退化为访存受限），实际运行速度一毫秒都不会变快！**
+   - 只有当你的任务原本在平屋顶 **非常靠右** 的位置（$I_{\text{task}} \gg I_{\text{ridge, old}}$），它才会随新屋顶垂直上升（真正提速），直到新拐点追上 $I_{\text{task}}$ 为止。
+2. **实战联动推演（从 `FP32` 切到 `FP16 Tensor Core`）**：
+   拿主线测试卡 **Tesla T4**（$\beta_{\text{mem}} = 320\text{ GB/s}$）验证：
+   - `FP32` 模式下（$\pi_{\text{peak}} = 8.1\text{ TFLOPS}$）：硬件拐点 $I_{\text{ridge}} = 8100 / 320 \approx \mathbf{25.3\text{ FLOPs/Byte}}$；
+   - 开启 `FP16 Tensor Core` 后（$\pi_{\text{peak}} = 65.0\text{ TFLOPS}$）：由于数据从 4 字节缩为 2 字节，任务自身的 $I_{\text{task}}$ 会向右翻 **2 倍**；**但硬件峰值算力暴涨了 8 倍，硬件拐点 $I_{\text{ridge}}$ 直接从 `25.3` 右移 8 倍飙到 `203.1 FLOPs/Byte`！**
+   - 拐点逃跑的速度是任务右移速度的 4 倍！这就是为什么许多在 `FP32` 下处于算力受限的中等卷积和注意力算子，开启 `FP16` 后立刻变成了 **访存受限（Memory-Bound）**——后续必须靠第 2、3 章的 **算子融合** 继续削减显存读写字节数 $B$，才能把 $I_{\text{task}}$ 重新推回平屋顶！
 
 ---
 

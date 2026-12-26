@@ -240,18 +240,18 @@ function selectCase(i: number) {
 }
 .nsys-frame {
   margin: 0.95rem 0;
-  padding: 0.8rem;
-  border-radius: 10px;
-  background: #0f172a;
-  color: #e2e8f0;
-  border: 1px solid #334155;
+  padding: 0.85rem;
+  border-radius: 6px;
+  background: var(--ai-surface);
+  color: var(--ai-text-primary);
+  border: 1px solid var(--ai-border-strong);
   overflow-x: auto;
 }
 .nsys-ruler {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
-  color: #94a3b8;
+  font-size: 0.7rem;
+  color: var(--ai-text-secondary);
   padding-left: 120px;
   margin-bottom: 0.45rem;
   min-width: 540px;
@@ -270,14 +270,14 @@ function selectCase(i: number) {
 .nsys-lbl {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: var(--ai-text-primary);
 }
 .nsys-lane {
   position: relative;
   height: 32px;
-  background: #1e293b;
-  border-radius: 5px;
-  border: 1px solid #334155;
+  background: var(--ai-surface-elevated);
+  border-radius: 4px;
+  border: 1px solid var(--ai-border);
 }
 .nsys-bar {
   position: absolute;
@@ -295,12 +295,12 @@ function selectCase(i: number) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.t-blue { background: #2563eb; }
-.t-amber { background: #d97706; }
-.t-rose { background: #e11d48; }
-.t-teal { background: #0d9488; }
-.t-purple { background: #7c3aed; }
-.t-green { background: #10b981; }
+.t-blue { background: #365f80; }
+.t-amber { background: #a8651e; }
+.t-rose { background: #a13a3a; }
+.t-teal { background: #2d5a4c; }
+.t-purple { background: #5e4775; }
+.t-green { background: #2f6b4f; }
 
 .rx-box {
   font-size: 0.85rem;

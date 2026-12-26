@@ -1,7 +1,7 @@
-# AI Infra 核心原理与硬件建模导论（交互式电子教材）
+# AI Infra 导论（交互式电子教材）
 
-> **从一行实验室 `model(x)`，到微秒级确定性推理引擎与千卡分布式算力底座。**  
-> 一本面向初学者的 **第一性原理 + 交互式硬件/系统建模** AI Infrastructure 电子教材。
+> **硬件架构、编译优化、推理服务与分布式系统。**  
+> 一本面向初学者的 **第一性原理 + 三维硬件建模** AI Infrastructure 电子教材。
 
 ---
 
@@ -22,14 +22,14 @@
 
 | 章节 | 所属层级 | 核心解决的主线问题 | 内置交互建模沙盘 |
 | :--- | :--- | :--- | :--- |
-| **[序章](./docs/chapters/00-preface.md)** | 全局基调 | 为什么算法实验室跑通的 `model(x)` 上不了生产线？AI Infra 的三大标尺与二八心法是什么？ | 主线双危机定量基线卡 |
-| **[第 1 章](./docs/chapters/01-gpu-architecture.md)** | **L1 硬件底座** | 标称 `65 TFLOPS` 的显卡为何跑出不到 `5%` 的有效算力？GPU 芯片内部长什么样？ | `GPU 硅片解剖与延迟隐藏台` + `Roofline 与浮点溢出台` |
-| **[第 2 章](./docs/chapters/02-cuda-heterogeneous.md)** | **L2 异构并行** | 数据如何跨过狭窄的 PCIe 桥？成千上万线程如何对齐显存扇区并在寄存器内完成融合？ | `Warp 32B 扇区合并访存台` + `Pinned/异步流演进时间轴` |
-| **[第 3 章](./docs/chapters/03-compiler-quantization.md)** | **L3 编译压缩** | 如何不靠纯手写汇编，自动把拖泥带水的 Python 动态图编译成零冗余静态电路并安全量化？ | `编译器四级 Pass 与静态乒乓显存池演化台` |
-| **[第 4 章](./docs/chapters/04-inference-serving.md)** | **L4 推理服务** | 单车硬实时如何消灭 `P99` 毛刺？云端万人并发如何靠 `PagedAttention` 与连续批处理破局？ | `KV Cache 显存账本` + `连续批处理动态插队推演台` |
-| **[第 5 章](./docs/chapters/05-distributed-systems.md)** | **L5 分布式集群** | 单卡装不下 `70B` 模型时，多机多卡如何围绕 `NVLink` 与 `RDMA` 的 10 倍带宽鸿沟设计 `TP/PP/ZeRO`？ | `双机八卡物理互联放置台` + `16Φ 账本与 NCCL 原语台` |
-| **[第 6 章](./docs/chapters/06-profiling-evaluation.md)** | **L6 剖析评测** | 面对慢系统如何通过 `nsys` 火焰图一眼定真凶？如何用双层回归证明加速后模型“没变傻”？ | `Nsight Systems 临床火焰图诊断实验室` |
-| **[终章](./docs/chapters/07-synthesis-handbook.md)** | **全局贯通** | 如何把 L1～L6 串成一张完整工程决策树？附二八速查总表与综合排障实战题库。 | `全书综合排障实战检验题库` |
+| **[序章](./docs/chapters/00-preface.md)** | 导论 | 为什么实验室跑通的 `model(x)` 难以直接上线？AI Infra 的核心标尺与学习方法是什么？ | 六层知识演进图 |
+| **[第 1 章](./docs/chapters/01-gpu-architecture.md)** | **L1 硬件底座** | 标称 `65 TFLOPS` 的显卡为何跑出不到 `5%` 有效算力？真实显卡与芯片内部长什么样？ | `Three.js 3D 显卡与 SM 解剖台` + `Roofline/浮点溢出台` |
+| **[第 2 章](./docs/chapters/02-cuda-heterogeneous.md)** | **L2 异构并行** | 线程如何算出显存像素偏移？`cudaStream_t` 队列如何让 DMA 与 SM 并行重叠？ | `Warp 32B 扇区合并访存台` + `锁页/异步流时间轴` |
+| **[第 3 章](./docs/chapters/03-compiler-quantization.md)** | **L3 编译压缩** | 不啃论文如何提纯陌生模型？常量折叠、算子融合与低比特量化解决了什么问题？ | `编译器四级 Pass 与静态乒乓显存池演化台` |
+| **[第 4 章](./docs/chapters/04-inference-serving.md)** | **L4 推理服务** | 端侧硬实时如何消除 `P99` 毛刺？云端高并发如何靠 `PagedAttention` 与连续批处理破局？ | `KV Cache 显存账本` + `连续批处理推演台` |
+| **[第 5 章](./docs/chapters/05-distributed-systems.md)** | **L5 分布式集群** | 单卡装不下 `70B` 模型时，如何围绕 `NVLink` 与 `RDMA` 的带宽差异设计 `TP/PP/ZeRO`？ | `双机八卡物理拓扑台` + `16Φ 账本与 NCCL 原语台` |
+| **[第 6 章](./docs/chapters/06-profiling-evaluation.md)** | **L6 剖析评测** | 如何通过 `nsys` 火焰图定位瓶颈？如何用双层回归证明加速后模型精度守恒？ | `Nsight Systems 火焰图诊断实验室` |
+| **[终章](./docs/chapters/07-synthesis-handbook.md)** | **全局复盘** | 如何将 L1～L6 串成完整的排障决策树？附核心原理速查总表与跨层综合自测。 | `全书综合排障自测题库` |
 
 ---
 
