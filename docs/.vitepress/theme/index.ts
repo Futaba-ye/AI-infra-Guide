@@ -3,6 +3,7 @@ import type { Theme } from 'vitepress'
 import { useData, useRoute } from 'vitepress'
 import { onMounted, watch, nextTick } from 'vue'
 import './style.css'
+import { attachMermaidZoom, closeMermaidZoom } from './mermaidZoom'
 
 import ChapterQuiz from './components/ChapterQuiz.vue'
 import GpuDieExplorer from './components/GpuDieExplorer.vue'
@@ -99,6 +100,7 @@ export default {
             block.appendChild(container)
           }
           container.innerHTML = svg
+          attachMermaidZoom(container)
           block.style.background = 'transparent'
           block.style.margin = '0'
         } catch (err) {
@@ -114,6 +116,7 @@ export default {
     watch(
       () => route.path,
       () => {
+        closeMermaidZoom()
         setTimeout(renderMermaidDiagrams, 60)
       }
     )

@@ -311,8 +311,9 @@ html:not(.dark) .vp-doc div[class*='language-'] code {
 }
 
 .mermaid-rendered {
+  position: relative;
   margin: 1.25rem 0;
-  padding: 1.1rem;
+  padding: 2.3rem 1.1rem 1.1rem;
   border-radius: 6px;
   background: var(--ai-surface-elevated);
   border: 1px solid var(--ai-border);
@@ -321,6 +322,42 @@ html:not(.dark) .vp-doc div[class*='language-'] code {
   overflow-x: auto;
   max-width: 100%;
   box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mermaid-rendered.mermaid-zoomable {
+  cursor: zoom-in;
+}
+
+.mermaid-rendered.mermaid-zoomable:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 3px 12px rgba(42, 36, 30, 0.08);
+}
+
+.mermaid-expand-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.65rem;
+  z-index: 2;
+  padding: 0.24rem 0.62rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid var(--ai-border-strong);
+  background: var(--ai-surface);
+  color: var(--ai-text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mermaid-expand-btn:hover {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #faf6ed;
+}
+
+.dark .mermaid-expand-btn:hover {
+  color: #161310;
 }
 
 .mermaid-rendered svg {
@@ -330,6 +367,135 @@ html:not(.dark) .vp-doc div[class*='language-'] code {
 }
 
 .mermaid-rendered foreignObject {
+  overflow: visible;
+}
+
+/* Fullscreen Interactive Mermaid Lightbox (Warm Paper & Dark Sepia) */
+.mermaid-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(28, 25, 22, 0.72);
+  backdrop-filter: blur(3px);
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+.mermaid-zoom-overlay.open {
+  display: flex;
+}
+
+.mermaid-zoom-dialog {
+  width: min(95vw, 1520px);
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--ai-border-strong);
+  background: var(--ai-surface-elevated);
+  box-shadow: 0 20px 56px rgba(15, 12, 9, 0.38);
+  overflow: hidden;
+}
+
+.mermaid-zoom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  background: var(--ai-surface);
+  border-bottom: 1px solid var(--ai-border);
+  flex-shrink: 0;
+}
+
+.mermaid-zoom-hint {
+  font-size: 0.8rem;
+  color: var(--ai-text-secondary);
+}
+
+.mermaid-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mermaid-zoom-pct {
+  min-width: 3.2rem;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ai-text-primary);
+}
+
+.mermaid-zoom-btn {
+  padding: 0.28rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 5px;
+  border: 1px solid var(--ai-border-strong);
+  background: var(--ai-surface-elevated);
+  color: var(--ai-text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mermaid-zoom-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  background: var(--ai-surface-muted);
+}
+
+.mermaid-zoom-close {
+  margin-left: 0.25rem;
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #faf6ed;
+}
+
+.mermaid-zoom-close:hover {
+  background: var(--vp-c-brand-3);
+  border-color: var(--vp-c-brand-3);
+  color: #ffffff;
+}
+
+.dark .mermaid-zoom-close {
+  color: #161310;
+}
+
+.mermaid-zoom-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  background-color: var(--ai-surface-elevated);
+  background-image: radial-gradient(var(--ai-border) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.mermaid-zoom-viewport.grabbing {
+  cursor: grabbing;
+}
+
+.mermaid-zoom-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.mermaid-zoom-stage svg {
+  display: block;
+  overflow: visible;
+}
+
+.mermaid-zoom-stage foreignObject {
   overflow: visible;
 }
 
